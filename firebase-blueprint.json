@@ -1,0 +1,272 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, optional pre-pairing milestones, live status, timezone, avatar, and active couple reference.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID matching document ID" },
+        "displayName": { "type": "string", "description": "Full display name" },
+        "nickname": { "type": "string", "description": "Preferred short nickname shown to partner" },
+        "cityLabel": { "type": "string", "description": "Optional home city label" },
+        "photoUrl": { "type": "string", "description": "Optional Google profile photo URL" },
+        "statusText": { "type": "string", "description": "Optional live activity or mood status" },
+        "timeZoneId": { "type": "string", "description": "Optional IANA timezone ID for local partner clock" },
+        "partnerDraftName": { "type": "string", "description": "Optional partner nickname before pairing completes" },
+        "coupleId": { "type": "string", "description": "Optional active couple document ID" },
+        "activeInviteCode": { "type": "string", "description": "Optional pending invite code created by user" },
+        "soloSharingEnabled": { "type": "boolean", "description": "Optional foreground live GPS preview toggle before pairing" },
+        "relationshipStartEpochMs": { "type": "integer", "description": "Optional pre-pairing relationship start date epoch ms" },
+        "lastMetEpochMs": { "type": "integer", "description": "Optional pre-pairing last met date epoch ms" },
+        "nextMeetEpochMs": { "type": "integer", "description": "Optional pre-pairing next meeting countdown epoch ms" },
+        "nextMeetLabel": { "type": "string", "description": "Optional pre-pairing reunion label" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["uid", "displayName", "nickname", "createdAt", "updatedAt"]
+    },
+    "PersonalNote": {
+      "title": "PersonalNote",
+      "description": "Private pre-pairing Love Note, I'm Safe check-in, arrival alert, or poke with optional Polaroid photo, pin, and reactions.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "description": "Owner UID matching parent userId" },
+        "senderName": { "type": "string", "description": "Owner nickname" },
+        "noteType": {
+          "type": "string",
+          "enum": ["love_note", "safe_checkin", "arrival_alert", "poke_nudge"],
+          "description": "Distinguishes note category"
+        },
+        "body": { "type": "string", "description": "Note text (1-280 chars)" },
+        "moodTag": { "type": "string", "description": "Optional mood or status tag" },
+        "locationHint": { "type": "string", "description": "Optional place label" },
+        "photoData": { "type": "string", "description": "Optional compressed JPEG Polaroid data URI" },
+        "pinned": { "type": "boolean", "description": "Whether this note is pinned as favorite" },
+        "reactions": { "type": "object", "description": "Map of UID to reaction tag" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" }
+      },
+      "required": ["senderUid", "senderName", "noteType", "body", "createdAt"]
+    },
+    "PersonalPlace": {
+      "title": "PersonalPlace",
+      "description": "Private pre-pairing Our Places memory, wishlist destination, or arrival geofence zone owned strictly by the user.",
+      "type": "object",
+      "properties": {
+        "createdByUid": { "type": "string", "description": "Owner UID" },
+        "createdByName": { "type": "string", "description": "Owner nickname" },
+        "title": { "type": "string", "description": "Place name (1-60 chars)" },
+        "category": {
+          "type": "string",
+          "enum": ["first_met", "favorite", "wishlist", "arrival_zone"],
+          "description": "Category of saved place"
+        },
+        "note": { "type": "string", "description": "Optional memory story or arrival note" },
+        "photoData": { "type": "string", "description": "Optional compressed JPEG Polaroid data URI" },
+        "memoryDateEpochMs": { "type": "integer", "description": "Optional memory date epoch ms" },
+        "latitude": { "type": "number", "description": "WGS84 latitude" },
+        "longitude": { "type": "number", "description": "WGS84 longitude" },
+        "radiusMeters": { "type": "number", "description": "Arrival geofence radius in meters (50-5000)" },
+        "arrivalAlertEnabled": { "type": "boolean", "description": "Whether arrival/departure alerts are enabled for this place" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["createdByUid", "createdByName", "title", "category", "latitude", "longitude", "radiusMeters", "arrivalAlertEnabled", "createdAt", "updatedAt"]
+    },
+    "BucketItem": {
+      "title": "BucketItem",
+      "description": "Shared or personal date wishlist item to check off when reuniting.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array", "description": "Denormalized array of the two couple member UIDs (couple scope only)" },
+        "createdByUid": { "type": "string", "description": "Creator UID" },
+        "createdByName": { "type": "string", "description": "Creator nickname" },
+        "title": { "type": "string", "description": "Activity title (1-100 chars)" },
+        "category": { "type": "string", "enum": ["makan", "wisata", "nonton", "lainnya"], "description": "Bucket category" },
+        "completed": { "type": "boolean", "description": "Whether the couple completed this date idea" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["createdByUid", "createdByName", "title", "category", "completed", "createdAt", "updatedAt"]
+    },
+    "DailyQuestion": {
+      "title": "DailyQuestion",
+      "description": "Daily reflection question keyed by YYYY-MM-DD with per-member answers revealed once both respond.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array", "description": "Denormalized array of the two couple member UIDs (couple scope only)" },
+        "dayKey": { "type": "string", "description": "Calendar day key YYYY-MM-DD" },
+        "promptText": { "type": "string", "description": "Prompt text for the day" },
+        "answers": { "type": "object", "description": "Map of UID to answer string (1-280 chars)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["dayKey", "promptText", "answers", "createdAt", "updatedAt"]
+    },
+    "CoupleInvite": {
+      "title": "CoupleInvite",
+      "description": "Two-way consent couple pairing invitation keyed by 6-character code.",
+      "type": "object",
+      "properties": {
+        "creatorUid": { "type": "string", "description": "UID of invite creator" },
+        "creatorName": { "type": "string", "description": "Nickname of invite creator" },
+        "status": {
+          "type": "string",
+          "enum": ["open", "awaiting_approval", "accepted", "cancelled"],
+          "description": "Lifecycle state of the pairing invite"
+        },
+        "partnerUid": { "type": "string", "description": "UID of partner requesting to connect" },
+        "partnerName": { "type": "string", "description": "Nickname of partner requesting to connect" },
+        "coupleId": { "type": "string", "description": "ID of couple space created upon approval" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["creatorUid", "creatorName", "status", "createdAt", "updatedAt"]
+    },
+    "CoupleSpace": {
+      "title": "CoupleSpace",
+      "description": "Exclusive two-person couple space storing shared Time Together milestones and connection status.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array", "description": "Exactly two distinct member UIDs" },
+        "memberNames": { "type": "object", "description": "Map of UID to partner nickname" },
+        "status": {
+          "type": "string",
+          "enum": ["active", "disconnected"],
+          "description": "Whether couple connection is currently active or disconnected"
+        },
+        "relationshipStartEpochMs": { "type": "integer", "description": "Optional relationship anniversary start epoch milliseconds" },
+        "lastMetEpochMs": { "type": "integer", "description": "Optional last meeting epoch milliseconds" },
+        "nextMeetEpochMs": { "type": "integer", "description": "Optional next planned reunion epoch milliseconds" },
+        "nextMeetLabel": { "type": "string", "description": "Optional label for the planned reunion" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["memberUids", "memberNames", "status", "createdAt", "updatedAt"]
+    },
+    "PartnerPresence": {
+      "title": "PartnerPresence",
+      "description": "Per-partner real-time location sharing consent, coordinates (removed when paused), accuracy, live status, local timezone, avatar, quick poke, and I'm Safe check-in status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Member UID matching document ID" },
+        "memberUids": { "type": "array", "description": "Denormalized array of the two couple member UIDs" },
+        "displayName": { "type": "string", "description": "Member nickname displayed on map" },
+        "photoUrl": { "type": "string", "description": "Optional Google avatar photo URL" },
+        "statusText": { "type": "string", "description": "Optional live activity or mood status" },
+        "timeZoneId": { "type": "string", "description": "Optional IANA timezone ID" },
+        "sharingEnabled": { "type": "boolean", "description": "Explicit live location sharing toggle" },
+        "latitude": { "type": "number", "description": "WGS84 latitude (omitted when sharingEnabled is false)" },
+        "longitude": { "type": "number", "description": "WGS84 longitude (omitted when sharingEnabled is false)" },
+        "accuracyMeters": { "type": "number", "description": "GPS accuracy radius in meters (omitted when sharingEnabled is false)" },
+        "locationUpdatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last coordinate update" },
+        "safeStatusMessage": { "type": "string", "description": "Optional latest I'm Safe or arrival message" },
+        "safeCheckedInAt": { "type": "string", "format": "date-time", "description": "Server timestamp of latest I'm Safe check-in" },
+        "lastPokeText": { "type": "string", "description": "Optional latest quick poke/nudge text" },
+        "lastPokeAt": { "type": "string", "format": "date-time", "description": "Server timestamp of latest poke" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["uid", "memberUids", "displayName", "sharingEnabled", "createdAt", "updatedAt"]
+    },
+    "CoupleNote": {
+      "title": "CoupleNote",
+      "description": "Personal Love Note, I'm Safe check-in, arrival alert, or poke shared exclusively between two connected partners, with optional Polaroid photo, pin, and reactions.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array", "description": "Denormalized array of the two couple member UIDs" },
+        "senderUid": { "type": "string", "description": "UID of note author" },
+        "senderName": { "type": "string", "description": "Nickname of note author" },
+        "noteType": {
+          "type": "string",
+          "enum": ["love_note", "safe_checkin", "arrival_alert", "poke_nudge"],
+          "description": "Distinguishes note category"
+        },
+        "body": { "type": "string", "description": "Note message text (1-280 chars)" },
+        "moodTag": { "type": "string", "description": "Optional subtle mood or status tag" },
+        "locationHint": { "type": "string", "description": "Optional human-readable location context" },
+        "photoData": { "type": "string", "description": "Optional compressed JPEG Polaroid data URI" },
+        "pinned": { "type": "boolean", "description": "Whether this note is pinned as favorite" },
+        "reactions": { "type": "object", "description": "Map of UID to reaction tag" },
+        "readByPartner": { "type": "boolean", "description": "Whether the partner has acknowledged/read this note" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" }
+      },
+      "required": ["memberUids", "senderUid", "senderName", "noteType", "body", "readByPartner", "createdAt"]
+    },
+    "CouplePlace": {
+      "title": "CouplePlace",
+      "description": "Shared Our Places memory pin, wishlist destination, or important Arrival Notification geofence zone for the connected couple.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array", "description": "Denormalized array of the two couple member UIDs" },
+        "createdByUid": { "type": "string", "description": "UID of creator" },
+        "createdByName": { "type": "string", "description": "Nickname of creator" },
+        "title": { "type": "string", "description": "Place name (1-60 chars)" },
+        "category": {
+          "type": "string",
+          "enum": ["first_met", "favorite", "wishlist", "arrival_zone"],
+          "description": "Category of saved place"
+        },
+        "note": { "type": "string", "description": "Optional memory story or arrival note" },
+        "photoData": { "type": "string", "description": "Optional compressed JPEG Polaroid data URI" },
+        "memoryDateEpochMs": { "type": "integer", "description": "Optional memory date epoch ms" },
+        "latitude": { "type": "number", "description": "WGS84 latitude" },
+        "longitude": { "type": "number", "description": "WGS84 longitude" },
+        "radiusMeters": { "type": "number", "description": "Arrival geofence radius in meters (50-5000)" },
+        "arrivalAlertEnabled": { "type": "boolean", "description": "Whether arrival/departure notifications are enabled" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["memberUids", "createdByUid", "createdByName", "title", "category", "latitude", "longitude", "radiusMeters", "arrivalAlertEnabled", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Self-only private user profile, pre-pairing milestones, live status, and active couple reference."
+    },
+    "/users/{userId}/personalNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/PersonalNote" },
+      "description": "Self-only Love Notes, I'm Safe check-ins, and arrival alerts saved before pairing."
+    },
+    "/users/{userId}/personalPlaces/{placeId}": {
+      "schema": { "$ref": "#/entities/PersonalPlace" },
+      "description": "Self-only Our Places pins and Arrival Notification zones saved before pairing."
+    },
+    "/users/{userId}/bucketItems/{itemId}": {
+      "schema": { "$ref": "#/entities/BucketItem" },
+      "description": "Self-only reunion bucket list items before pairing."
+    },
+    "/users/{userId}/dailyQuestions/{dayKey}": {
+      "schema": { "$ref": "#/entities/DailyQuestion" },
+      "description": "Self-only daily reflection question answers keyed by YYYY-MM-DD."
+    },
+    "/invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/CoupleInvite" },
+      "description": "Two-way consent pairing invitations keyed by 6-character code."
+    },
+    "/couples/{coupleId}": {
+      "schema": { "$ref": "#/entities/CoupleSpace" },
+      "description": "Private two-person couple space with Time Together milestones."
+    },
+    "/couples/{coupleId}/presence/{memberUid}": {
+      "schema": { "$ref": "#/entities/PartnerPresence" },
+      "description": "Live location presence, GPS accuracy, status, timezone, poke, and I'm Safe status per partner."
+    },
+    "/couples/{coupleId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/CoupleNote" },
+      "description": "Love Notes, I'm Safe check-ins, arrival alerts, and pokes for the connected couple."
+    },
+    "/couples/{coupleId}/places/{placeId}": {
+      "schema": { "$ref": "#/entities/CouplePlace" },
+      "description": "Shared Our Places pins and Arrival Notification geofence zones for the connected couple."
+    },
+    "/couples/{coupleId}/bucketItems/{itemId}": {
+      "schema": { "$ref": "#/entities/BucketItem" },
+      "description": "Shared reunion date bucket list items for the connected couple."
+    },
+    "/couples/{coupleId}/dailyQuestions/{dayKey}": {
+      "schema": { "$ref": "#/entities/DailyQuestion" },
+      "description": "Shared daily reflection question answers keyed by YYYY-MM-DD."
+    }
+  }
+}

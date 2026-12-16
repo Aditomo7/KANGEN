@@ -1,0 +1,6 @@
+{
+  "name": "KANGEN",
+  "description": "Aplikasi koneksi pasangan LDR — Dekat, meski tak berdekatan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">KANGEN</string>
+    <string name="tagline">Dekat, meski terpisah jarak.</string>
+    <string name="philosophy_quote">Satu peta, kabar singkat, dan hari yang dihitung bersama.</string>
+    <string name="sign_in_google">Lanjutkan dengan Google</string>
+    <string name="signing_in">Membuka ruangmu…</string>
+    <string name="privacy_promise">Lokasi selalu atas izinmu.</string>
+    <string name="nav_map">Peta</string>
+    <string name="nav_notes">Notes</string>
+    <string name="nav_time">Waktu</string>
+    <string name="nav_privacy">Privasi</string>
+    <string name="cd_kangen_artwork">Ilustrasi ruang berdua KANGEN</string>
+    <string name="cd_toggle_location">Aktifkan atau jeda lokasi</string>
+    <string name="cd_im_safe">Kirim kabar I\'m Safe</string>
+    <string name="cd_center_both">Fokuskan peta pada berdua</string>
+    <string name="cd_center_self">Fokuskan ke lokasiku</string>
+    <string name="cd_center_partner">Fokuskan ke lokasi pasangan</string>
+    <string name="cd_map_style">Ganti gaya peta</string>
+    <string name="cd_copy_code">Salin kode</string>
+    <string name="cd_share_code">Bagikan kode</string>
+    <string name="cd_send_note">Kirim catatan</string>
+    <string name="cd_delete_note">Hapus catatan</string>
+    <string name="cd_edit_dates">Atur tanggal</string>
+    <string name="cd_sign_out">Keluar akun</string>
+    <string name="notif_channel_name">Kabar KANGEN</string>
+    <string name="notif_channel_desc">Notifikasi saat pasangan menyapa, tiba, atau menulis catatan</string>
+</resources>
